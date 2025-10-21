@@ -1,0 +1,72 @@
+server:
+  port: 8081
+  host: 0.0.0.0
+  gin_mode: debug
+  timeout: 30
+  enable_hot_reload: true
+  hot_reload_interval: 3
+  enable_code_hot_reload: true
+  code_reload_dirs: ["./cmd", "./internal", "./pkg"]
+  code_reload_exts: [".go"]
+
+database:
+  dsn: "user:password@tcp(localhost:3306)/dbname?charset=utf8mb4&parseTime=True&loc=Local"
+
+mongodb:
+  enabled: true
+  uri: "mongodb://localhost:27017/ai_service"
+  host: "localhost"
+  port: 27017
+  username: ""
+  password: ""
+  database: "ai_service"
+  timeout: 10
+  pool_size: 10
+
+logger:
+  level: "info"
+  file_path: "./logs/app.log"
+  max_size: 100
+  max_age: 30
+  max_backups: 10
+  compress: false
+
+redis:
+  enabled: true
+  addr: 127.0.0.1:6379
+  password: ""
+  db: 0
+  max_idle: 10
+  max_active: 100
+  idle_timeout: 300
+
+rabbitmq:
+  enabled: false
+  addr: 127.0.0.1
+  port: 5672
+  username: guest
+  password: guest
+  virtual_host: "/"
+  timeout: 10
+  retry_count: 3
+
+# WebSocket配置
+websocket:
+  port: 8081
+  host: "0.0.0.0"
+  read_buffer_size: 1024
+  write_buffer_size: 1024
+  write_wait: 10
+  pong_wait: 60
+  ping_period: 30
+  max_message_size: 10240
+
+# HTTP客户端配置
+http_client:
+  timeout: 30
+  retry_count: 3
+  retry_wait_time: 1
+  retry_max_wait_time: 5
+  max_idle_conns: 100
+  idle_conn_timeout: 90
+  tls_insecure_skip_verify: false
